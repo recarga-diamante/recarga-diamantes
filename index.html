@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Elite | Free Fire</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --glow: #00f2ff;
+            --accent: #7000ff;
+            --bg: #06060a;
+            --card-bg: rgba(15, 15, 25, 0.8);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Rajdhani', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(112, 0, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 242, 255, 0.1) 0%, transparent 40%);
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ALERTA DE SUCESSO */
+        #customAlert {
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 450px;
+            background: #007bff;
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            z-index: 9999;
+            transition: top 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+        }
+        #customAlert.show { top: 20px; }
+
+        .loader-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        .loader-bar {
+            width: 0%;
+            height: 100%;
+            background: #fff;
+            border-radius: 10px;
+        }
+        .loading-active .loader-bar {
+            animation: loadProgress 6s linear forwards;
+        }
+        @keyframes loadProgress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        header { text-align: center; margin-bottom: 35px; }
+        header h1 { 
+            font-size: 45px; 
+            font-weight: 700;
+            text-transform: uppercase; 
+            letter-spacing: 3px;
+            background: linear-gradient(to bottom, #fff, var(--glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(0, 242, 255, 0.3));
+        }
+        header p { font-size: 13px; letter-spacing: 4px; opacity: 0.6; margin-top: -5px; }
+
+        .step-title { 
+            font-size: 15px; 
+            color: var(--glow); 
+            margin-bottom: 15px; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .input-group { margin-bottom: 25px; }
+        input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            transition: 0.3s;
+            outline: none;
+        }
+        input:focus { border-color: var(--glow); box-shadow: 0 0 15px rgba(0, 242, 255, 0.2); }
+
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .pkg {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 18px 10px;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .pkg:hover { transform: translateY(-5px); border-color: var(--glow); background: rgba(0, 242, 255, 0.05); }
+        .pkg.active { 
+            background: var(--glow); 
+            border-color: var(--glow);
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.4);
+        }
+        .pkg.active i, .pkg.active span, .pkg.active small { color: #000; font-weight: 700; }
+        .pkg i { font-size: 22px; color: var(--glow); margin-bottom: 8px; display: block; }
+        .pkg span { display: block; font-size: 22px; font-weight: 700; }
+        .pkg small { font-size: 11px; text-transform: uppercase; opacity: 0.8; }
+
+        .btn-final {
+            width: 100%;
+            padding: 20px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--accent), #9d50bb);
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-final:hover { filter: brightness(1.2); transform: scale(1.02); }
+
+        @media (max-width: 450px) {
+            header h1 { font-size: 34px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="customAlert">
+        <div id="alertContent">
+            <i class="fas fa-sync fa-spin"></i>
+            <span id="alertText" style="margin-left: 10px; font-size: 18px; font-weight: 600;">Sincronizando com a Garena...</span>
+            <div class="loader-container">
+                <div class="loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Diamond Elite</h1>
+            <p>SISTEMA DE RECARGA OFICIAL</p>
+        </header>
+
+        <div class="step-title"><i class="fas fa-id-card"></i> Passo 1: ID do Jogador</div>
+        <div class="input-group">
+            <input type="tel" id="playerID" placeholder="Digite seu ID numérico..." oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        </div>
+
+        <div class="step-title"><i class="fas fa-gem"></i> Passo 2: Escolha o Pacote</div>
+        <div class="packages">
+            <div class="pkg" onclick="setPkg(this, '85 Diamantes')"><i class="fas fa-gem"></i><span>85</span><small>Diamantes</small></div>
+            <div class="pkg" onclick="setPkg(this, '310 Diamantes')"><i class="fas fa-gem"></i><span>310</span><small>Diamantes</small></div>
+            <div class="pkg" onclick="setPkg(this, '520 Diamantes')"><i class="fas fa-gem"></i><span>520</span><small>Diamantes</small></div>
+            <div class="pkg" onclick="setPkg(this, '1060 Diamantes')"><i class="fas fa-gem"></i><span>1060</span><small>Diamantes</small></div>
+            <div class="pkg" onclick="setPkg(this, '2180 Diamantes')"><i class="fas fa-gem"></i><span>2180</span><small>Diamantes</small></div>
+            <div class="pkg" onclick="setPkg(this, '5600 Diamantes')"><i class="fas fa-gem"></i><span>5600</span><small>Diamantes</small></div>
+            <div class="pkg" onclick="setPkg(this, '12000 Diamantes')"><i class="fas fa-gem"></i><span>12000</span><small>Diamantes</small></div>
+            <div class="pkg" onclick="setPkg(this, 'Passe de Elite')"><i class="fas fa-star"></i><span>PASSE</span><small>Elite</small></div>
+        </div>
+
+        <div id="final-step" style="display: none; animation: fadeIn 0.5s ease;">
+            <div class="step-title"><i class="fas fa-envelope"></i> Passo 3: E-mail de Entrega</div>
+            <div class="input-group">
+                <input type="email" id="playerEmail" placeholder="seu-email@provedor.com">
+            </div>
+            <button class="btn-final" id="btnSubmit" onclick="sendToWebhook()">Reivindicar Agora</button>
+        </div>
+    </div>
+
+    <script>
+        let selectedPackage = "";
+        // Verifique se a URL do Webhook está correta
+        const webhookURL = "https://discord.com/api/webhooks/1460029230535409665/XCg_qguEYIOrxI6e4soTNstwmi1xHa-JD8gENSgG8KQ8jbsBUSkAbgx7oJxe7yaEDQmz";
+
+        function setPkg(el, val) {
+            // Remove classe ativa de todos
+            document.querySelectorAll('.pkg').forEach(p => p.classList.remove('active'));
+            // Adiciona no clicado
+            el.classList.add('active');
+            selectedPackage = val;
+            
+            // LIBERA O PASSO 3
+            document.getElementById('final-step').style.display = 'block';
+            
+            // Scroll suave para o passo 3 (melhora experiência no celular)
+            setTimeout(() => {
+                document.getElementById('final-step').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        function runSuccessAnimation() {
+            const alertBox = document.getElementById('customAlert');
+            const alertContent = document.getElementById('alertContent');
+            
+            alertBox.classList.add('show');
+            alertBox.classList.add('loading-active');
+
+            setTimeout(() => {
+                alertContent.innerHTML = `
+                    <i class="fas fa-check-circle" style="font-size: 28px;"></i><br><br>
+                    <span style="font-size: 20px; font-weight: 700;">Sincronização completa!</span><br>
+                    <span style="font-size: 16px; opacity: 0.9;">Os diamantes cairão em até 24h!</span>
+                `;
+                
+                setTimeout(() => {
+                    location.reload();
+                }, 4000);
+            }, 6000);
+        }
+
+        async function sendToWebhook() {
+            const id = document.getElementById('playerID').value;
+            const email = document.getElementById('playerEmail').value;
+            const btn = document.getElementById('btnSubmit');
+
+            if (!id || !email || !selectedPackage) {
+                alert("Preencha todos os campos corretamente!");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = "<i class='fas fa-spinner fa-spin'></i> Processando...";
+
+            const payload = {
+                embeds: [{
+                    title: "💎 Nova Recarga Diamond Elite",
+                    color: 62207, // Cor #00f2ff em decimal
+                    fields: [
+                        { name: "🆔 ID do Jogador", value: id, inline: true },
+                        { name: "📦 Pacote Escolhido", value: selectedPackage, inline: true },
+                        { name: "📧 E-mail de Contato", value: email, inline: false }
+                    ],
+                    footer: { text: "Diamond Elite System" },
+                    timestamp: new Date()
+                }]
+            };
+
+            try {
+                const response = await fetch(webhookURL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    runSuccessAnimation();
+                } else { 
+                    throw new Error("Erro no servidor"); 
+                }
+            } catch (error) {
+                alert("Erro ao conectar com o servidor. Tente novamente.");
+                btn.disabled = false;
+                btn.innerHTML = "Reivindicar Agora";
+            }
+        }
+    </script>
+</body>
+</html>
